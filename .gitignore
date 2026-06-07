@@ -1,0 +1,25 @@
+# Dependency Directories
+node_modules/
+jsp-source/node_modules/
+prototype/node_modules/
+
+# Build Outputs
+target/
+dist/
+*.class
+*.war
+*.jar
+
+# IDE and System Files
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.suo
+*.user
+*.userosscache
+*.sln
+*.docstate
+.DS_Store
+Thumbs.db

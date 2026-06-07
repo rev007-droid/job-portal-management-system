@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPulse | Job Portal Management System Prototype</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for beautiful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo" id="nav-logo">
+                <i class="fa-solid fa-bolt logo-icon"></i> Career<span>Pulse</span>
+            </a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#" id="nav-jobs" class="active"><i class="fa-solid fa-briefcase"></i> Find Jobs</a></li>
+                    <li><a href="#" id="nav-dashboard" class="hidden"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+                    <li><a href="#" id="nav-db-viewer"><i class="fa-solid fa-database"></i> DB Monitor</a></li>
+                    <li id="nav-auth-container">
+                        <a href="#" id="nav-login" class="btn-secondary">Login</a>
+                        <a href="#" id="nav-register" class="btn-primary">Register</a>
+                    </li>
+                    <li id="nav-user-container" class="hidden">
+                        <span class="user-greeting">Hi, <strong id="nav-username">User</strong></span>
+                        <a href="#" id="nav-logout" class="btn-secondary"><i class="fa-solid fa-sign-out-alt"></i> Logout</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="app-container">
+
+        <!-- SCREEN 1: Welcome Hero & Info -->
+        <section id="screen-welcome" class="screen active">
+            <div class="hero-section">
+                <div class="badge-pill"><i class="fa-solid fa-sparkles"></i> AI-Powered Job Matching</div>
+                <h1 class="hero-title">Find the Next <span class="gradient-text">Milestone</span> of Your Career</h1>
+                <p class="hero-subtitle">Connect with high-growth startups and tech giants. Fully dynamic tracking from application to final shortlist, driven by a modern Java & MySQL backend architecture.</p>
+                
+                <div class="search-bar">
+                    <div class="search-input-group">
+                        <i class="fa-solid fa-magnifying-glass input-icon"></i>
+                        <input type="text" id="welcome-search" placeholder="Job title, company, skills...">
+                    </div>
+                    <button class="btn-primary search-btn" id="welcome-search-btn">Search Positions</button>
+                </div>
+            </div>
+
+            <!-- Dashboard Mock Stats -->
+            <div class="welcome-stats">
+                <div class="stat-card" data-tilt>
+                    <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="stat-number" id="stat-seekers">2,451</div>
+                    <div class="stat-label">Active Job Seekers</div>
+                </div>
+                <div class="stat-card" data-tilt>
+                    <div class="stat-icon"><i class="fa-solid fa-building"></i></div>
+                    <div class="stat-number" id="stat-recruiters">142</div>
+                    <div class="stat-label">Verified Employers</div>
+                </div>
+                <div class="stat-card" data-tilt>
+                    <div class="stat-icon"><i class="fa-solid fa-briefcase"></i></div>
+                    <div class="stat-number" id="stat-jobs">328</div>
+                    <div class="stat-label">Active Openings</div>
+                </div>
+                <div class="stat-card" data-tilt>
+                    <div class="stat-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                    <div class="stat-number" id="stat-applications">1,894</div>
+                    <div class="stat-label">Applications Submitted</div>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-header">
+                        <i class="fa-solid fa-user-tie info-icon seeker-color"></i>
+                        <h3>For Candidates</h3>
+                    </div>
+                    <p>Build your professional profile, upload digital resumes, browse real-time filters, and trace your applications through dynamic status pipelines.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-header">
+                        <i class="fa-solid fa-circle-nodes info-icon recruiter-color"></i>
+                        <h3>For Recruiters</h3>
+                    </div>
+                    <p>Post high-paying job opportunities, review resumes, download details, and shortlist candidates using the intuitive candidate control center.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-header">
+                        <i class="fa-solid fa-shield-halved info-icon admin-color"></i>
+                        <h3>For Administrators</h3>
+                    </div>
+                    <p>Maintain portal integrity, review system metrics, manage database user accounts, and delete listing irregularities instantly.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 2: Jobs Search & Application Panel -->
+        <section id="screen-jobs" class="screen">
+            <div class="section-header">
+                <h2>Explore Opportunities</h2>
+                <p>Filter through active positions to find matching criteria</p>
+            </div>
+
+            <!-- Job Filters -->
+            <div class="filter-panel">
+                <div class="filter-group">
+                    <label for="filter-keyword"><i class="fa-solid fa-magnifying-glass"></i> Keyword</label>
+                    <input type="text" id="filter-keyword" placeholder="Title, skills...">
+                </div>
+                <div class="filter-group">
+                    <label for="filter-location"><i class="fa-solid fa-location-dot"></i> Location</label>
+                    <input type="text" id="filter-location" placeholder="e.g. Remote, New York">
+                </div>
+                <div class="filter-group">
+                    <label for="filter-category"><i class="fa-solid fa-folder-open"></i> Category</label>
+                    <select id="filter-category">
+                        <option value="All">All Categories</option>
+                        <option value="IT">IT / Software</option>
+                        <option value="Finance">Finance</option>
+                        <option value="HR">Human Resources</option>
+                        <option value="Marketing">Marketing</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-type"><i class="fa-solid fa-clock"></i> Job Type</label>
+                    <select id="filter-type">
+                        <option value="All">All Types</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Remote">Remote</option>
+                        <option value="Contract">Contract</option>
+                    </select>
+                </div>
+                <button class="btn-primary filter-btn" id="filter-reset-btn"><i class="fa-solid fa-arrow-rotate-left"></i> Reset</button>
+            </div>
+
+            <!-- Job Listings Cards Container -->
+            <div class="jobs-list-grid" id="jobs-container">
+                <!-- Dynamically Inserted -->
+            </div>
+        </section>
+
+        <!-- SCREEN 3: Authentication (Login / Register) -->
+        <section id="screen-auth" class="screen">
+            <div class="auth-box card">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="tab-login-btn">Sign In</button>
+                    <button class="auth-tab" id="tab-register-btn">Sign Up</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="form-login" class="auth-form active">
+                    <h3>Welcome Back</h3>
+                    <p class="auth-desc">Login to continue tracking your applications</p>
+                    
+                    <div class="form-group">
+                        <label for="login-username">Username</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="login-username" placeholder="john_doe" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-key"></i>
+                            <input type="password" id="login-password" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-accounts">
+                        <span>Quick Login Demo Accounts:</span>
+                        <div class="quick-btns">
+                            <button type="button" class="quick-acc-btn" data-user="john_seeker" data-pass="password123">Seeker</button>
+                            <button type="button" class="quick-acc-btn" data-user="google_recruiter" data-pass="recruiter123">Recruiter</button>
+                            <button type="button" class="quick-acc-btn" data-user="admin" data-pass="admin123">Admin</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary auth-submit-btn">Login to Account</button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="form-register" class="auth-form">
+                    <h3>Create Account</h3>
+                    <p class="auth-desc">Register as seeker or employer to begin</p>
+
+                    <div class="form-group">
+                        <label for="reg-fullname">Full Name</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-id-card"></i>
+                            <input type="text" id="reg-fullname" placeholder="John Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-email">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="reg-email" placeholder="john@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-phone">Phone Number</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-phone"></i>
+                            <input type="tel" id="reg-phone" placeholder="+1 555-0199">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-role">Account Type</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-users-gear"></i>
+                            <select id="reg-role" required>
+                                <option value="seeker">Job Seeker</option>
+                                <option value="recruiter">Employer / Recruiter</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Employer Specific Fields -->
+                    <div id="reg-recruiter-fields" class="recruiter-extra-fields hidden">
+                        <div class="form-group">
+                            <label for="reg-company">Company Name</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-building"></i>
+                                <input type="text" id="reg-company" placeholder="e.g. Google">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-designation">Designation</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-id-badge"></i>
+                                <input type="text" id="reg-designation" placeholder="e.g. Talent Acquisition">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-username">Username</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="reg-username" placeholder="john_doe" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-key"></i>
+                            <input type="password" id="reg-password" placeholder="••••••••" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary auth-submit-btn">Register Account</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- SCREEN 4: Job Seeker Dashboard -->
+        <section id="screen-seeker-dash" class="screen">
+            <div class="dashboard-banner">
+                <div class="banner-info">
+                    <h2>Welcome Back, <span id="seeker-name">Candidate</span>!</h2>
+                    <p>Monitor status updates, verify applications, and manage uploaded resumes.</p>
+                </div>
+                <button class="btn-primary" id="seeker-browse-btn"><i class="fa-solid fa-search"></i> Browse All Openings</button>
+            </div>
+
+            <!-- Resume Upload Section -->
+            <div class="dashboard-layout">
+                <div class="dash-main">
+                    <div class="card">
+                        <div class="card-header-actions">
+                            <h3>My Active Applications</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="dashboard-table">
+                                <thead>
+                                    <tr>
+                                        <th>Job Post</th>
+                                        <th>Company</th>
+                                        <th>Applied Date</th>
+                                        <th>Resume File</th>
+                                        <th>Status Badge</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="seeker-applications-tbody">
+                                    <!-- Dynamic Rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-sidebar">
+                    <div class="card resume-card">
+                        <h3>Resume Vault</h3>
+                        <p class="section-desc">Keep your professional summary up to date for recruiters.</p>
+                        
+                        <div id="seeker-active-resume" class="active-resume-box hidden">
+                            <div class="resume-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                            <div class="resume-info">
+                                <span class="resume-name" id="seeker-resume-filename">resume.pdf</span>
+                                <span class="resume-date" id="seeker-resume-date">Uploaded 2 days ago</span>
+                            </div>
+                        </div>
+
+                        <div id="seeker-no-resume" class="no-resume-box">
+                            <i class="fa-solid fa-cloud-arrow-up cloud-icon"></i>
+                            <p>No active resume uploaded.</p>
+                        </div>
+
+                        <div class="upload-zone" id="resume-upload-zone">
+                            <input type="file" id="resume-file-input" class="hidden" accept=".pdf,.doc,.docx">
+                            <button class="btn-secondary btn-full" id="upload-trigger-btn"><i class="fa-solid fa-arrow-up-from-bracket"></i> Upload New Resume</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 5: Recruiter Dashboard -->
+        <section id="screen-recruiter-dash" class="screen">
+            <div class="dashboard-banner recruiter-theme">
+                <div class="banner-info">
+                    <h2 id="recruiter-banner-name">Company Recruiter</h2>
+                    <p id="recruiter-banner-details">Talent Acquisition Partner at Company</p>
+                </div>
+                <button class="btn-primary" id="recruiter-post-trigger-btn"><i class="fa-solid fa-plus"></i> Post a New Job</button>
+            </div>
+
+            <div class="dashboard-tabs">
+                <button class="dash-tab active" id="rec-tab-candidates-btn">Applications Received (<span id="rec-count-apps">0</span>)</button>
+                <button class="dash-tab" id="rec-tab-jobs-btn">Our Active Listings (<span id="rec-count-jobs">0</span>)</button>
+            </div>
+
+            <!-- Sub-tab 1: Applications Received -->
+            <div id="recruiter-sub-candidates" class="recruiter-tab-content active">
+                <div class="card">
+                    <h3>Candidate Pipeline</h3>
+                    <div class="table-container">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Candidate Name</th>
+                                    <th>Job Title</th>
+                                    <th>Submission Date</th>
+                                    <th>Resume Link</th>
+                                    <th>Status Badging</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recruiter-apps-tbody">
+                                <!-- Dynamic Rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-tab 2: Active Listings -->
+            <div id="recruiter-sub-jobs" class="recruiter-tab-content">
+                <div class="card">
+                    <h3>Active Postings</h3>
+                    <div class="table-container">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Job Title</th>
+                                    <th>Location</th>
+                                    <th>Department</th>
+                                    <th>Work Type</th>
+                                    <th>Salary Range</th>
+                                    <th>Created Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recruiter-jobs-tbody">
+                                <!-- Dynamic Rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 6: Admin Dashboard -->
+        <section id="screen-admin-dash" class="screen">
+            <div class="section-header">
+                <h2>Administrative Console</h2>
+                <p>Monitor portal activity, manage user accounts, and verify listings.</p>
+            </div>
+
+            <div class="stats-grid grid-4">
+                <div class="stat-card">
+                    <div class="stat-label">Total Users</div>
+                    <div class="stat-number" id="admin-stat-users">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Job Listings</div>
+                    <div class="stat-number" id="admin-stat-jobs">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Applications</div>
+                    <div class="stat-number" id="admin-stat-apps">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Resumes Logged</div>
+                    <div class="stat-number" id="admin-stat-resumes">0</div>
+                </div>
+            </div>
+
+            <div class="dashboard-tabs">
+                <button class="dash-tab active" id="admin-tab-users-btn">User Management</button>
+                <button class="dash-tab" id="admin-tab-jobs-btn">Listing Oversight</button>
+            </div>
+
+            <!-- Sub-tab 1: User Management -->
+            <div id="admin-sub-users" class="admin-tab-content active">
+                <div class="card">
+                    <h3>Registered Accounts</h3>
+                    <div class="table-container">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Role Badge</th>
+                                    <th>Company</th>
+                                    <th>Created Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-users-tbody">
+                                <!-- Dynamic Rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-tab 2: Listing Management -->
+            <div id="admin-sub-jobs" class="admin-tab-content">
+                <div class="card">
+                    <h3>Active System Listings</h3>
+                    <div class="table-container">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Job Title</th>
+                                    <th>Company</th>
+                                    <th>Location</th>
+                                    <th>Category</th>
+                                    <th>Work Type</th>
+                                    <th>Salary</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-jobs-tbody">
+                                <!-- Dynamic Rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIVE DATABASE MONITOR PANEL (POPUP DRAWER) -->
+        <section id="db-monitor-drawer" class="db-drawer">
+            <div class="drawer-header">
+                <h3><i class="fa-solid fa-server"></i> Live MySQL Database Emulator</h3>
+                <button class="close-drawer-btn" id="db-close-btn">&times;</button>
+            </div>
+            
+            <p class="drawer-desc">This panel visualizes the mock MySQL database state in real-time. Modifying profiles, posting jobs, applying, or shortlisting candidates in the prototype dynamically updates these tables, reflecting JDBC/DAO persistence layers.</p>
+
+            <div class="drawer-tabs">
+                <button class="drawer-tab active" data-table="users">users</button>
+                <button class="drawer-tab" data-table="jobs">jobs</button>
+                <button class="drawer-tab" data-table="resumes">resumes</button>
+                <button class="drawer-tab" data-table="applications">applications</button>
+            </div>
+
+            <div class="drawer-table-viewer">
+                <div class="table-container-mono">
+                    <!-- JSON or table layout shown with monospace font -->
+                    <pre class="json-code" id="db-table-code">Loading database records...</pre>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JOB APPLICATION FORM MODAL (SEEKER) -->
+    <div id="apply-modal" class="modal">
+        <div class="modal-content card">
+            <span class="close-modal" id="apply-modal-close-btn">&times;</span>
+            <div class="modal-header">
+                <span class="modal-company" id="apply-modal-company">Google</span>
+                <h3 id="apply-modal-title">Senior Software Engineer (Java)</h3>
+            </div>
+            
+            <form id="form-submit-application">
+                <input type="hidden" id="apply-modal-job-id">
+                
+                <div class="form-group">
+                    <label for="apply-modal-resume-select">Select Active Resume</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <select id="apply-modal-resume-select" required>
+                            <!-- Dynamically loaded with options or message to upload -->
+                        </select>
+                    </div>
+                    <small class="helper-text">You must upload a resume in your Dashboard to apply.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="apply-modal-cover-letter">Cover Letter / Pitch</label>
+                    <textarea id="apply-modal-cover-letter" rows="5" placeholder="Highlight relevant experience and explain why you're a great fit for this specific vacancy..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary btn-full">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- RECRUITER POST JOB MODAL -->
+    <div id="post-job-modal" class="modal">
+        <div class="modal-content card">
+            <span class="close-modal" id="post-job-close-btn">&times;</span>
+            <h3>Create New Job Opportunity</h3>
+            <p class="modal-desc">Fill out parameters to publish this opening immediately.</p>
+            
+            <form id="form-post-job">
+                <div class="form-group">
+                    <label for="post-job-title">Job Title</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-heading"></i>
+                        <input type="text" id="post-job-title" placeholder="e.g. Lead React Architect" required>
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="post-job-location">Location</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <input type="text" id="post-job-location" placeholder="e.g. Mountain View, CA or Remote" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="post-job-salary">Salary Range</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-dollar-sign"></i>
+                            <input type="text" id="post-job-salary" placeholder="e.g. $140,000 - $160,000" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="post-job-category">Category</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-folder-open"></i>
+                            <select id="post-job-category" required>
+                                <option value="IT">IT / Software</option>
+                                <option value="Finance">Finance</option>
+                                <option value="HR">Human Resources</option>
+                                <option value="Marketing">Marketing</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="post-job-type">Job Type</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-clock"></i>
+                            <select id="post-job-type" required>
+                                <option value="Full-time">Full-time</option>
+                                <option value="Part-time">Part-time</option>
+                                <option value="Remote">Remote</option>
+                                <option value="Contract">Contract</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="post-job-description">Detailed Description</label>
+                    <textarea id="post-job-description" rows="4" placeholder="Detail the role, daily responsibilities, and team structure..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="post-job-requirements">Job Requirements (One per line)</label>
+                    <textarea id="post-job-requirements" rows="3" placeholder="e.g. 5+ years React development&#10;B.S. in Computer Science&#10;Excellent communication skills" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary btn-full">Post Job Opening</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast System -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <footer>
+        <p>&copy; 2026 CareerPulse System. Built with HTML5, CSS3 Grid/Flexbox, ES6+ Modules, and LocalStorage SQL Emulator.</p>
+    </footer>
+
+    <!-- Module JS -->
+    <script type="module" src="main.js"></script>
+</body>
+</html>
